@@ -1,0 +1,20 @@
+[Unit]
+Description=Review-only Codex cloud drafting runner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=codex-draft
+EnvironmentFile=/etc/codex-draft.env
+ExecStart=/usr/bin/python3 /opt/x-platform/platform/scripts/cloud_agent.py
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/codex-draft
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

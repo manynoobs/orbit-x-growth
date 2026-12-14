@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Orbit · 藍 V 自動漲粉台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至內容</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home">
+        <span class="brand-icon" aria-hidden="true">𝕏</span>
+        <span>Orbit<small>藍 V 漲粉引擎</small></span>
+      </a>
+      <nav aria-label="主要導覽">
+        <a href="#home" data-page="home"><span class="nav-icon" aria-hidden="true">◉</span><span class="nav-label">控制台</span></a>
+        <a href="#queue" data-page="queue"><span class="nav-icon" aria-hidden="true">☷</span><span class="nav-label">待發佇列</span><b id="queue-count"></b></a>
+        <a href="#accounts" data-page="accounts"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">多帳號</span></a>
+        <a href="#library" data-page="library"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">爆文原帖</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="private-dot"></span>
+        <span>雲端自動運行</span>
+        <a href="/logout">登出</a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <strong id="page-title">控制台</strong>
+          <span id="sync-label" class="sync-pill">讀取中…</span>
+        </div>
+        <div class="top-actions">
+          <select id="account-filter" aria-label="切換帳號"><option value="all">全部帳號</option></select>
+          <button type="button" id="open-composer" class="button">＋ 手寫</button>
+          <a href="#accounts" class="button primary" id="quick-add-account">＋ 新增帳號</a>
+          <button type="button" id="refresh" class="icon-button" aria-label="重新整理" title="重新整理">↻</button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <div id="error" class="error-banner" role="alert" hidden></div>
+        <div id="content" aria-live="polite">
+          <div class="empty">
+            <span class="empty-icon">◒</span>
+            <h2>載入中</h2>
+            <p>正在同步帳號與排程狀態…</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+
+  <dialog id="editor">
+    <form id="editor-form">
+      <div class="dialog-head">
+        <h2>編輯貼文</h2>
+        <button type="button" class="icon-button" id="close-editor" aria-label="關閉">×</button>
+      </div>
+      <input type="hidden" name="id">
+      <label class="field">正文內容
+        <textarea name="text" rows="9" required></textarea>
+      </label>
+      <div class="composer-meta" id="editor-meta"></div>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-editor" class="button">取消</button>
+        <button class="button primary" type="submit">儲存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="composer">
+    <form id="composer-form">
+      <div class="dialog-head">
+        <h2>手寫主帖</h2>
+        <button type="button" class="icon-button" id="close-composer" aria-label="關閉">×</button>
+      </div>
+      <label class="field">發佈帳號
+        <select name="accountId" required></select>
+      </label>
+      <label class="field">正文（建議短句空行排版，末尾帶 5 個 #標籤）
+        <textarea name="text" rows="8" required placeholder="寫幾句輕鬆短句&#10;&#10;每行之間空一行&#10;&#10;#蓝V互关 #蓝V交友 #浇朋友 #蓝V新人 #互关"></textarea>
+      </label>
+      <div class="composer-meta" id="composer-meta">0 字 · 0 個標籤</div>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-composer" class="button">取消</button>
+        <button class="button primary" type="submit">加入自動排程</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog">
+    <form id="confirm-form" method="dialog">
+      <div class="dialog-head">
+        <h2 id="confirm-title">確認操作</h2>
+        <button type="button" class="icon-button" id="close-confirm" aria-label="關閉">×</button>
+      </div>
+      <p id="confirm-message" class="confirm-message"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-confirm" class="button">取消</button>
+        <button type="button" id="accept-confirm" class="button danger">確認</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

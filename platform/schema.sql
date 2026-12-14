@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS objects(kind TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL CHECK(json_valid(data)),PRIMARY KEY(kind,id));
+CREATE TABLE IF NOT EXISTS overrides(kind TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL CHECK(json_valid(data)),PRIMARY KEY(kind,id));
+CREATE TABLE IF NOT EXISTS private_settings(name TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS login_limits(ip TEXT PRIMARY KEY,window INTEGER NOT NULL,hits INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS ai_jobs(id TEXT PRIMARY KEY,item_id TEXT NOT NULL, state TEXT NOT NULL, created TEXT NOT NULL, until_at TEXT, lease TEXT, provider TEXT, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ai_pending ON ai_jobs(state,created);
+CREATE TABLE IF NOT EXISTS buffer_links(
+  id TEXT PRIMARY KEY,
+  provider_id TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  organizations TEXT NOT NULL,
+  sealed_key TEXT
+);
